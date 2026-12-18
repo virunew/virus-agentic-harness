@@ -1,0 +1,16 @@
+# Codex command rules. The most restrictive match wins: forbidden, then prompt, then allow.
+
+prefix_rule(
+    pattern = ["rm"],
+    decision = "prompt",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+)
+
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "forbidden",
+)

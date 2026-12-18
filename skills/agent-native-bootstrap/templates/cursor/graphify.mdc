@@ -1,0 +1,23 @@
+---
+description: graphify knowledge graph context
+alwaysApply: true
+---
+
+If this project has a graphify knowledge graph at `graphify-out/`, use it before broad file searches.
+
+**Workflow: map -> street view.** Graphify orients; `Read`/`Grep` (`rg`) verify. Both are used, in that order.
+
+### When to use what
+
+| Situation | Prefer |
+|-----------|--------|
+| "How / where / what connects..." | `graphify query "<question>" --budget 5000` -> then `Read`/`Grep` on named files |
+| "How does A reach B?" | `graphify path "A" "B"` -> `Read` endpoints if editing |
+| Focused concept neighborhood | `graphify explain "concept"` -> then `Read` |
+| Exact string, error text, known symbol rename | `Grep`/`rg` only (skip graphify) |
+| File path already known / open | `Read` (skip graphify) |
+| About to change code | Orient if needed -> **always `Read`** before edit |
+| Broad architecture tour | `GRAPH_REPORT.md` / wiki — not first step for a narrow bug |
+| Graph missing, graph repair, or user said skip | `Read`/`Grep` only |
+
+When `graphify-out/` exists and the table says graphify, run `graphify` first, then `Read`/`Grep` the named files. Always `Read` before editing. Include this rule in exploration subagent prompts. After modifying code when `graphify` is installed, run `graphify update .`.

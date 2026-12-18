@@ -1,0 +1,32 @@
+---
+description: Beads issue tracker workflow and commands
+alwaysApply: true
+---
+
+<!-- BEGIN BEADS INTEGRATION -->
+
+# Beads Issue Tracking
+
+This project uses [Beads (`bd`)](https://github.com/gastownhall/beads) for issue tracking.
+
+## Core Rules
+
+- Track all work in `bd` (never use markdown TODOs or comment-based task lists)
+- Run `bd prime` for workflow context and `bd ready` to find unblocked work
+- Use `bd create` to track new issues, tasks, and bugs
+- Default to conservative git authority: do not commit, push, or run `bd dolt push` unless the user or repository profile explicitly authorizes it
+- See `docs/references/execplan-beads.md` for `ExecPlan sync` rules linking `docs/plans/YYYY-MM-DD-NNN-<slug>-plan.md` to `plan-NNN` epics
+
+## Quick Reference
+
+```bash
+bd prime                        # Load workflow context
+bd ready                        # Show issues ready to work
+bd list --status=open           # List open issues
+bd create "title" -t task -p 2  # Create new issue
+bd update <id> --claim          # Claim work atomically
+bd close <id>                   # Mark complete
+bd export -o .beads/issues.jsonl
+```
+
+<!-- END BEADS INTEGRATION -->
